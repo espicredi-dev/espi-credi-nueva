@@ -1,0 +1,18 @@
+{
+  "name": "Espi-Credi",
+  "short_name": "Espi-Credi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100f14",
+  "theme_color": "#100f14",
+  "description": "Control de préstamos y cobros",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

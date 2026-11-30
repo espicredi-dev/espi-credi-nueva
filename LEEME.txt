@@ -1,0 +1,19 @@
+# Espi-Credi (primera versión instalable PWA)
+
+## Contenido
+- `index.html`: aplicación.
+- `manifest.webmanifest`: configuración instalable.
+- `sw.js`: funcionamiento sin conexión después de la primera carga.
+- `icon.svg`: icono inicial.
+
+## Publicar para instalar en Android
+1. Sube los cuatro archivos a un repositorio GitHub.
+2. En GitHub entra a Settings → Pages.
+3. Selecciona Deploy from a branch, rama `main`, carpeta `/root` y guarda.
+4. Abre la dirección HTTPS publicada en Chrome Android.
+5. Menú ⋮ → Instalar aplicación / Añadir a pantalla principal.
+
+## Importante
+Esta versión guarda los datos localmente en el navegador del teléfono. Usa Ajustes → Exportar datos para crear respaldos y guárdalos en un lugar seguro. Para usar la misma información en varios teléfonos se necesita añadir una base de datos en la nube y autenticación.
+
+La tasa se interpreta como porcentaje por período de 15 días. El usuario indica cuántos períodos se liquidan al registrar cada pago. La mora no se calcula automáticamente; los días de tolerancia quedan guardados en cada préstamo. Revisa cada liquidación con el acuerdo firmado.

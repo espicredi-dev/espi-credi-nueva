@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111014"><meta name="description" content="Control de préstamos y cobros">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Espi-Credi</title>
+<style>
+:root{--bg:#100f14;--panel:#1b1921;--panel2:#24212b;--gold:#d8b46a;--purple:#8e5bdb;--purple2:#b28af0;--white:#f7f4fb;--muted:#aaa4b3;--line:#393340;--green:#5bc49a;--red:#e17c86}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#281b3a 0,transparent 38%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#100f14ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:42px;height:42px;border-radius:13px;object-fit:cover;background:linear-gradient(135deg,#4a2a70,#d8b46a);display:grid;place-items:center;color:#fff;font-weight:900}.brand h1{font-size:18px;letter-spacing:.8px;color:var(--gold);margin:0}.brand small{display:block;color:var(--muted);font-size:11px}
+button,.btn{border:1px solid #6b4b91;background:linear-gradient(135deg,#7045a7,#4a2b70);color:white;padding:11px 14px;border-radius:12px;font-weight:650;cursor:pointer}button.secondary{background:var(--panel2);border-color:var(--line)}button.gold{background:linear-gradient(135deg,#e4c57d,#9b7435);color:#17120a;border:0}button.danger{background:#55262f;border-color:#88404a}button:disabled{opacity:.45}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 14px;border-bottom:1px solid var(--line);scrollbar-width:none}nav button{white-space:nowrap;padding:9px 12px;font-size:13px}nav button.active{background:var(--gold);color:#17120a;border-color:var(--gold)}
+main{max-width:1050px;margin:auto;padding:16px}.view{display:none}.view.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px}.section-head h2{margin:0;color:var(--gold);font-size:20px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:linear-gradient(145deg,#211c2a,#17151c);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.stat label{color:var(--purple2);font-size:11px;font-weight:750;letter-spacing:.5px}.stat strong{display:block;font-size:21px;margin-top:6px;overflow-wrap:anywhere}.stat small{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.card h3{margin:0 0 8px;color:var(--gold);font-size:16px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:11px;color:var(--purple2);border:1px solid #64468a;padding:4px 8px;border-radius:30px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}input,select,textarea{width:100%;background:#100f14;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-width:0}textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.item-title{font-weight:750}.amount{color:var(--gold);font-weight:750}.empty{text-align:center;padding:30px 12px;color:var(--muted)}.small{font-size:12px}.list{display:grid;gap:9px}.client-card{display:flex;align-items:center;justify-content:space-between;gap:10px}.client-card .info{min-width:0}.client-card .info div{overflow-wrap:anywhere}.client-card button{padding:8px 10px;font-size:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--purple2)}
+footer{text-align:center;color:#77717f;padding:24px;font-size:11px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding:22px}.brand h1{font-size:20px}}
+@media(max-width:430px){main{padding:12px}form{grid-template-columns:1fr}.full{grid-column:auto}.stat strong{font-size:18px}.section-head{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header><div class="brand"><img id="brandLogo" class="logo" alt="Logo" hidden><div id="logoFallback" class="logo">EC</div><div><h1 id="brandName">ESPI-CREDI</h1><small>CONTROL DE PRÉSTAMOS</small></div></div><button class="secondary" id="installBtn" hidden>Instalar</button></header>
+<nav id="tabs">
+<button class="active" data-view="inicio">Inicio</button><button data-view="clientes">Clientes</button><button data-view="prestamos">Préstamos</button><button data-view="pagos">Registrar pago</button><button data-view="historial">Historial</button><button data-view="ajustes">Ajustes</button>
+</nav>
+<main>
+<section id="inicio" class="view active">
+<div class="section-head"><h2>Panel principal</h2><span class="pill" id="today"></span></div>
+<div class="grid">
+<div class="stat"><label>CLIENTES</label><strong id="sClients">0</strong><small>Registrados</small></div>
+<div class="stat"><label>PRÉSTAMOS ACTIVOS</label><strong id="sLoans">0</strong><small>En seguimiento</small></div>
+<div class="stat"><label>CAPITAL PENDIENTE</label><strong id="sCapital">C$ 0</strong><small>Saldo por cobrar</small></div>
+<div class="stat"><label>COBRADO HOY</label><strong id="sToday">C$ 0</strong><small>Pagos registrados hoy</small></div>
+</div>
+<div class="card"><div class="row"><h3>Actividad reciente</h3><span class="pill">Diario</span></div><div id="recent" class="list"></div></div>
+<div class="actions"><button onclick="showView('clientes')">+ Nuevo cliente</button><button class="gold" onclick="showView('prestamos')">+ Nuevo préstamo</button></div>
+</section>
+<section id="clientes" class="view">
+<div class="section-head"><h2>Clientes</h2><button onclick="document.getElementById('clientForm').reset();document.getElementById('clientId').value='';">+ Agregar</button></div>
+<div class="card"><h3>Ficha del cliente</h3><form id="clientForm">
+<input type="hidden" id="clientId">
+<div><label>Nombre completo *</label><input id="cName" required></div><div><label>Cédula</label><input id="cCedula"></div>
+<div><label>Teléfono</label><input id="cPhone" inputmode="tel"></div><div><label>Área de trabajo</label><input id="cWork"></div>
+<div class="full"><label>Dirección</label><input id="cAddress"></div>
+<div class="full actions"><button class="gold" type="submit">Guardar cliente</button></div></form></div>
+<div id="clientList" class="list"></div>
+</section>
+<section id="prestamos" class="view">
+<div class="section-head"><h2>Préstamos</h2></div>
+<div class="card"><h3>Crear préstamo individual</h3><form id="loanForm">
+<div class="full"><label>Cliente *</label><select id="lClient" required></select></div>
+<div><label>Monto prestado (C$) *</label><input id="lAmount" type="number" min="0.01" step=".01" required></div>
+<div><label>Interés por cada 15 días (%) *</label><input id="lRate" type="number" min="0" step=".01" required value="10"></div>
+<div><label>Cuota personalizada (C$)</label><input id="lInstallment" type="number" min="0" step=".01" placeholder="Opcional"></div>
+<div><label>Fecha de inicio</label><input id="lDate" type="date" required></div>
+<div><label>Días de tolerancia</label><input id="lGrace" type="number" min="0" value="0"></div>
+<div class="full"><label>Notas</label><textarea id="lNotes"></textarea></div>
+<div class="full actions"><button class="gold" type="submit">Guardar préstamo</button></div>
+</form><p class="muted small">La tasa se aplica sobre el capital pendiente por período de 15 días. La cuota es editable y se puede ajustar después.</p></div>
+<div id="loanList" class="list"></div>
+</section>
+<section id="pagos" class="view">
+<div class="section-head"><h2>Registrar pago</h2></div>
+<div class="card"><form id="paymentForm">
+<div class="full"><label>Préstamo / cliente *</label><select id="pLoan" required></select></div>
+<div><label>Monto recibido (C$) *</label><input id="pAmount" type="number" min=".01" step=".01" required></div>
+<div><label>Fecha del pago</label><input id="pDate" type="date" required></div>
+<div><label>Períodos de interés vencidos</label><input id="pPeriods" type="number" min="0" value="1"></div>
+<div><label>Tipo de movimiento</label><select id="pType"><option value="normal">Pago normal (réditos y capital)</option><option value="interest">Solo réditos</option><option value="principal">Abono extraordinario a capital</option></select></div>
+<div class="full"><label>Observación</label><input id="pNote" placeholder="Opcional"></div>
+<div class="full actions"><button class="gold" type="submit">Registrar pago</button></div></form>
+<p class="muted small">Los pagos normales se aplican primero a intereses pendientes y luego a capital. Un abono extraordinario se aplica directamente al capital. Ajusta los períodos según el historial real del cliente.</p></div>
+</section>
+<section id="historial" class="view">
+<div class="section-head"><h2>Historial diario</h2><button class="secondary" onclick="exportData()">Exportar respaldo</button></div>
+<div id="historyList" class="list"></div>
+</section>
+<section id="ajustes" class="view">
+<div class="section-head"><h2>Ajustes y respaldo</h2></div>
+<div class="card"><h3>Personalizar aplicación</h3><form id="settingsForm">
+<div class="full"><label>Nombre que aparece en la aplicación</label><input id="appName" maxlength="32" value="Espi-Credi"></div>
+<div class="full"><label>Logo de la aplicación (imagen)</label><input id="appLogo" type="file" accept="image/*"></div>
+<div class="full actions"><button class="gold" type="submit">Guardar apariencia</button><button class="secondary" type="button" onclick="resetBrand()">Restablecer</button></div>
+</form><p class="muted small">El nombre y logo se actualizan dentro de la aplicación. Para cambiar también el icono instalado en Android puede ser necesario volver a instalar una versión actualizada.</p></div>
+<div class="card"><h3>Datos y seguridad</h3><p class="muted small">Los datos se guardan en este teléfono y navegador. Exporta respaldos con frecuencia. Si borras los datos del navegador o cambias de teléfono, importa tu respaldo.</p><div class="actions"><button onclick="exportData()">Exportar datos</button><button class="secondary" onclick="document.getElementById('importFile').click()">Importar datos</button><input id="importFile" type="file" accept="application/json" hidden></div></div>
+<div class="card"><h3>Cómo se calcula</h3><p class="muted small">Interés por período = saldo de capital × tasa configurada. La tasa no cambia automáticamente. Los períodos se indican al registrar cada pago para reflejar el acuerdo real. La aplicación no sustituye la revisión del contrato ni calcula automáticamente mora.</p></div>
+</section>
+</main><footer>Espi-Credi · Tus registros permanecen en este dispositivo</footer>
+<script>
+const KEY='espiCrediDataV1';
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{clients:[],loans:[],payments:[],logs:[],settings:{name:'Espi-Credi',logo:''}}}catch(e){return {clients:[],loans:[],payments:[],logs:[],settings:{name:'Espi-Credi',logo:''}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function money(n){return 'C$ '+Number(n||0).toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function today(){return new Date().toISOString().slice(0,10)}
+function dateFmt(s){if(!s)return '';let [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function log(action,detail){db.logs.unshift({id:crypto.randomUUID(),date:today(),time:new Date().toLocaleTimeString('es-NI',{hour:'2-digit',minute:'2-digit'}),action,detail});}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+document.getElementById('today').textContent=new Date().toLocaleDateString('es-NI',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('lDate').value=today();document.getElementById('pDate').value=today();
+document.getElementById('clientForm').onsubmit=e=>{e.preventDefault();let id=clientId.value||crypto.randomUUID(),old=db.clients.find(x=>x.id===id);let c={id,name:cName.value.trim(),cedula:cCedula.value.trim(),phone:cPhone.value.trim(),work:cWork.value.trim(),address:cAddress.value.trim()};if(old)Object.assign(old,c);else db.clients.unshift(c);log(old?'Cliente actualizado':'Cliente registrado',c.name);e.target.reset();clientId.value='';save()};
+document.getElementById('loanForm').onsubmit=e=>{e.preventDefault();if(!db.clients.length){alert('Primero registra un cliente.');return}let l={id:crypto.randomUUID(),clientId:lClient.value,amount:+lAmount.value,balance:+lAmount.value,rate:+lRate.value,installment:+lInstallment.value||0,date:lDate.value,grace:+lGrace.value||0,notes:lNotes.value,paused:false,interestDue:0,status:'Activo'};db.loans.unshift(l);let c=db.clients.find(x=>x.id===l.clientId);log('Préstamo creado',`${c?.name||''}: ${money(l.amount)}`);e.target.reset();lDate.value=today();lRate.value=10;lGrace.value=0;save();showView('prestamos')};
+document.getElementById('paymentForm').onsubmit=e=>{e.preventDefault();let l=db.loans.find(x=>x.id===pLoan.value);if(!l)return;let amount=+pAmount.value;if(amount<=0||amount>l.balance+l.interestDue+999999){alert('Revisa el monto del pago.');return}let type=pType.value,periods=+pPeriods.value||0,interest= l.paused?0:l.balance*l.rate/100*periods;let interestPaid=0,principalPaid=0;
+if(type==='principal'){principalPaid=Math.min(amount,l.balance)}else if(type==='interest'){interestPaid=Math.min(amount,interest+l.interestDue)}else{let totalDue=interest+l.interestDue;interestPaid=Math.min(amount,totalDue);principalPaid=Math.min(l.balance,Math.max(0,amount-interestPaid))}
+l.interestDue=Math.max(0,l.interestDue+interest-interestPaid);l.balance=Math.max(0,l.balance-principalPaid);if(l.balance<.005)l.status='Pagado';
+let p={id:crypto.randomUUID(),loanId:l.id,date:pDate.value,amount,type,periods,interestPaid,principalPaid,remaining:l.balance,note:pNote.value};db.payments.unshift(p);let c=db.clients.find(x=>x.id===l.clientId);log('Pago registrado',`${c?.name||''}: ${money(amount)} · Capital ${money(principalPaid)} · Réditos ${money(interestPaid)}`);e.target.reset();pDate.value=today();pPeriods.value=1;save();alert(`Pago guardado.\\nRéditos aplicados: ${money(interestPaid)}\\nCapital aplicado: ${money(principalPaid)}\\nSaldo de capital: ${money(l.balance)}`)};
+document.getElementById('settingsForm').onsubmit=async e=>{e.preventDefault();db.settings.name=appName.value.trim()||'Espi-Credi';let f=appLogo.files[0];if(f){if(f.size>1200000){alert('El logo debe pesar menos de 1.2 MB.');return}db.settings.logo=await fileData(f)}log('Apariencia actualizada',db.settings.name);save();alert('Apariencia guardada.')};
+function fileData(f){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+function resetBrand(){db.settings={name:'Espi-Credi',logo:''};save()}
+function editClient(id){let c=db.clients.find(x=>x.id===id);clientId.value=c.id;cName.value=c.name;cCedula.value=c.cedula;cPhone.value=c.phone;cWork.value=c.work;cAddress.value=c.address;window.scrollTo({top:0,behavior:'smooth'})}
+function togglePause(id){let l=db.loans.find(x=>x.id===id);l.paused=!l.paused;log(l.paused?'Réditos pausados':'Réditos reactivados',db.clients.find(c=>c.id===l.clientId)?.name||'');save()}
+function editLoan(id){let l=db.loans.find(x=>x.id===id);let val=prompt('Nueva cuota personalizada (C$):',l.installment||'');if(val!==null){l.installment=Math.max(0,+val||0);log('Cuota modificada',money(l.installment));save()}}
+function render(){
+let active=db.loans.filter(l=>l.status==='Activo');document.getElementById('sClients').textContent=db.clients.length;document.getElementById('sLoans').textContent=active.length;document.getElementById('sCapital').textContent=money(active.reduce((s,l)=>s+l.balance,0));document.getElementById('sToday').textContent=money(db.payments.filter(p=>p.date===today()).reduce((s,p)=>s+p.amount,0));
+document.getElementById('clientList').innerHTML=db.clients.length?db.clients.map(c=>`<div class="card client-card"><div class="info"><div class="item-title">${esc(c.name)}</div><div class="muted small">${esc(c.cedula||'Sin cédula')} · ${esc(c.work||'Sin área')}</div><div class="muted small">${esc(c.phone||'')} ${esc(c.address||'')}</div></div><button class="secondary" onclick="editClient('${c.id}')">Editar</button></div>`).join(''):'<div class="empty">Todavía no hay clientes registrados.</div>';
+lClient.innerHTML='<option value="">Selecciona un cliente</option>'+db.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+pLoan.innerHTML='<option value="">Selecciona préstamo</option>'+active.map(l=>`<option value="${l.id}">${esc(db.clients.find(c=>c.id===l.clientId)?.name||'Cliente')} · ${money(l.balance)}</option>`).join('');
+document.getElementById('loanList').innerHTML=db.loans.length?db.loans.map(l=>{let c=db.clients.find(x=>x.id===l.clientId)||{name:'Cliente eliminado'};return `<div class="card"><div class="row"><div class="item-title">${esc(c.name)}</div><span class="pill">${l.status}${l.paused?' · Réditos pausados':''}</span></div><div class="grid" style="margin-top:10px"><div><span class="muted small">Monto inicial</span><div>${money(l.amount)}</div></div><div><span class="muted small">Capital pendiente</span><div class="amount">${money(l.balance)}</div></div><div><span class="muted small">Interés / 15 días</span><div>${l.rate}%</div></div><div><span class="muted small">Cuota</span><div>${l.installment?money(l.installment):'Personalizar'}</div></div></div><div class="actions"><button class="secondary" onclick="editLoan('${l.id}')">Editar cuota</button><button class="secondary" onclick="togglePause('${l.id}')">${l.paused?'Reactivar réditos':'Pausar réditos'}</button></div>${l.notes?`<p class="muted small">${esc(l.notes)}</p>`:''}</div>`}).join(''):'<div class="empty">Todavía no hay préstamos.</div>';
+let logs=db.logs.slice(0,6);document.getElementById('recent').innerHTML=logs.length?logs.map(x=>`<div class="row"><div><div class="item-title">${esc(x.action)}</div><div class="muted small">${esc(x.detail)}</div></div><span class="muted small">${dateFmt(x.date)} ${esc(x.time)}</span></div>`).join(''):'<div class="empty">Aquí aparecerán los movimientos del día.</div>';
+document.getElementById('historyList').innerHTML=db.logs.length?db.logs.map(x=>`<div class="card"><div class="row"><b>${esc(x.action)}</b><span class="pill">${dateFmt(x.date)} ${esc(x.time)}</span></div><div class="muted small">${esc(x.detail)}</div></div>`).join(''):'<div class="empty">No hay movimientos registrados.</div>';
+document.getElementById('brandName').textContent=(db.settings.name||'Espi-Credi').toUpperCase();document.title=db.settings.name||'Espi-Credi';appName.value=db.settings.name||'Espi-Credi';if(db.settings.logo){brandLogo.src=db.settings.logo;brandLogo.hidden=false;logoFallback.hidden=true}else{brandLogo.hidden=true;logoFallback.hidden=false}
+}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo-espi-credi-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.clients)||!Array.isArray(d.loans)||!Array.isArray(d.payments))throw Error();if(!confirm('Importar reemplazará los datos actuales de este teléfono. ¿Continuar?'))return;db=d;db.logs=db.logs||[];db.settings=db.settings||{name:'Espi-Credi',logo:''};save();alert('Respaldo importado correctamente.')}catch(err){alert('El archivo no parece ser un respaldo válido de Espi-Credi.')}e.target.value=''};
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false});installBtn.onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true}else alert('En Chrome: menú ⋮ y elige “Instalar aplicación” o “Añadir a pantalla principal”.')};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script></body></html>
