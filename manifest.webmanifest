@@ -1,18 +1,1 @@
-{
-  "name": "Espi-Credi",
-  "short_name": "Espi-Credi",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#100f14",
-  "theme_color": "#100f14",
-  "description": "Control de préstamos y cobros",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"Rapiya","short_name":"Rapiya","description":"Control de préstamos, clientes y abonos","start_url":"./","scope":"./","display":"standalone","background_color":"#f3f7f5","theme_color":"#17483d","icons":[{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

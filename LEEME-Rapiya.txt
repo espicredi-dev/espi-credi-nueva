@@ -1,0 +1,20 @@
+RAPIYA - ACTUALIZACION PWA
+
+Contenido del paquete:
+- index.html: aplicación Rapiya
+- manifest.webmanifest: configuración instalable PWA
+- sw.js: caché y actualización
+- icon-512.png: icono optimizado (menor de 1.2 MB)
+
+INSTALACIÓN EN GITHUB PAGES
+1. Descarga y descomprime este ZIP.
+2. En el repositorio de GitHub Pages, reemplaza el index.html y sw.js anteriores.
+3. Sube también manifest.webmanifest e icon-512.png (si ya existen, reemplázalos).
+4. Conserva el mismo repositorio y la misma dirección web.
+5. Abre el sitio publicado en Chrome y recarga. Si no aparece el cambio, cierra la pestaña y vuelve a abrirlo.
+
+DATOS
+La aplicación conserva la misma clave de almacenamiento local que la versión anterior. Si se abre en el mismo teléfono, navegador y dominio, los datos locales deberían seguir allí. Aun así, exporta un respaldo antes de reemplazar archivos si ya tienes información importante.
+
+IMPORTANTE
+Esta es una PWA, no un APK nativo. Los datos se guardan localmente en el navegador de este teléfono. No hay sincronización automática entre varios teléfonos.
