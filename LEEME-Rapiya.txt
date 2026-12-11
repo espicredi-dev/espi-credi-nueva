@@ -1,20 +1,27 @@
-RAPIYA - ACTUALIZACION PWA
+RAPIYA — ACTUALIZACIÓN DE INTERESES Y ABONOS
 
-Contenido del paquete:
-- index.html: aplicación Rapiya
-- manifest.webmanifest: configuración instalable PWA
-- sw.js: caché y actualización
-- icon-512.png: icono optimizado (menor de 1.2 MB)
+Archivos del paquete:
+- index.html: aplicación principal actualizada.
+- sw.js: caché y actualización de la PWA.
+- manifest.webmanifest: configuración instalable.
+- icon-512.png: icono de Rapiya.
+- rapiya-mejoras.js: mejoras de préstamos, clientes y resumen (nombre de archivo: rapiya-mejoras.js sin espacios).
+- rapiya-capital.js: control de capital de trabajo (nombre de archivo: rapiya-capital.js sin espacios).
+- rapiya-actualizacion.js: interés diario y nueva aplicación de abonos (nombre de archivo: rapiya-actualizacion.js sin espacios).
 
-INSTALACIÓN EN GITHUB PAGES
-1. Descarga y descomprime este ZIP.
-2. En el repositorio de GitHub Pages, reemplaza el index.html y sw.js anteriores.
-3. Sube también manifest.webmanifest e icon-512.png (si ya existen, reemplázalos).
-4. Conserva el mismo repositorio y la misma dirección web.
-5. Abre el sitio publicado en Chrome y recarga. Si no aparece el cambio, cierra la pestaña y vuelve a abrirlo.
+INSTALACIÓN EN EL MISMO REPOSITORIO DE GITHUB PAGES
+1. Primero abre Rapiya en el teléfono y usa Exportar para guardar un respaldo JSON.
+2. Descomprime este ZIP.
+3. Sube y reemplaza TODOS los archivos del paquete en la raíz del mismo repositorio: index.html, sw.js, manifest.webmanifest, icon-512.png y los tres archivos JS.
+4. No cambies el dominio ni el repositorio. No desinstales Rapiya ni borres los datos del navegador.
+5. Cuando GitHub Pages termine de publicar, abre la misma dirección en Chrome, recarga y vuelve a entrar.
 
-DATOS
-La aplicación conserva la misma clave de almacenamiento local que la versión anterior. Si se abre en el mismo teléfono, navegador y dominio, los datos locales deberían seguir allí. Aun así, exporta un respaldo antes de reemplazar archivos si ya tienes información importante.
+REGLAS NUEVAS
+- Interés sobre saldo: la tasa quincenal se convierte a interés diario (tasa / 15) sobre el capital pendiente.
+- Préstamo fijo semanal: el interés mensual se calcula sobre el capital original y por los meses contratados. Ejemplo: 14% × 3 meses = 42% total. Se prorratea por día para anticipos, pero nunca supera el total pactado ni aumenta por atraso.
+- El abono permite separar réditos y capital. Lo que no se aplica a réditos va a capital. El excedente de la cuota va directamente a capital. Los réditos atrasados no pagados permanecen pendientes para la próxima cuota.
+- Se puede cambiar el próximo día de cobro desde el detalle del préstamo.
+- El aviso por WhatsApp después del abono se mantiene para préstamos de interés sobre saldo.
 
-IMPORTANTE
-Esta es una PWA, no un APK nativo. Los datos se guardan localmente en el navegador de este teléfono. No hay sincronización automática entre varios teléfonos.
+IMPORTANTE SOBRE LOS DATOS
+La app conserva la clave local existente: control_prestamo_local_v1. Los datos locales deberían seguir disponibles si usas el mismo teléfono, el mismo navegador y exactamente el mismo dominio. No se puede garantizar la recuperación si se cambia el dominio o se borran los datos del navegador; por eso exporta el respaldo antes de actualizar.

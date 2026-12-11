@@ -1,1 +1,11 @@
-{"name":"Rapiya","short_name":"Rapiya","description":"Control de préstamos, clientes y abonos","start_url":"./","scope":"./","display":"standalone","background_color":"#f3f7f5","theme_color":"#17483d","icons":[{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+  "name": "Rapiya",
+  "short_name": "Rapiya",
+  "description": "Control de préstamos, clientes, cuotas y abonos",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f5",
+  "theme_color": "#17483d",
+  "icons": [{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]
+}
